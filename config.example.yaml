@@ -1,0 +1,95 @@
+# X to Lora —— 通用配置模板
+# 复制为 config.yaml 后按本机情况修改；config.yaml 已在 .gitignore 中忽略，不会进仓库。
+# 相对路径按项目根目录解析。
+
+paths:
+  # 抓取/筛选缓存根目录
+  output_root: outputs
+  # 人物资产根目录：每个角色一个可读文件夹，例如 characters/林夏（抖音_linxia123）
+  characters_root: characters
+  character_index: characters/_index.json
+  registry: characters/_registry.tsv
+  # 登录态与浏览器 profile，仅存本机，不进仓库
+  secrets_dir: secrets
+  # ---- 以下路径只在需要「接入本地 ai-toolkit 训练 / ComfyUI」时填写；不训练可保持占位值 ----
+  aitoolkit_dir: /path/to/ai-toolkit
+  python: python
+  new_character_script: /path/to/scripts/new_character.py
+  promote_script: /path/to/scripts/promote_lora.py
+  comfy_lora_root: /path/to/ComfyUI/models/loras
+  qwen_model: /path/to/models/diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors
+  qwen_adapter: /path/to/models/loras/training_adapters/qwen_image_2_turbo_training_adapter_v1.safetensors
+
+browser:
+  # 留空或 null 时使用 `playwright install chromium` 安装的内置 Chromium
+  chrome_path: null
+  headless: false
+  viewport:
+    width: 1280
+    height: 900
+  device_scale_factor: 2
+  slow_mo_ms: 60
+  nav_timeout_ms: 60000
+  idle_wait_ms: 5000
+
+scrape:
+  max_works: 200
+  # 作品发布时间范围；null 表示不限。格式 YYYY-MM-DD，按 Asia/Shanghai 闭区间。
+  since: null
+  until: null
+  include_unknown_date: false
+  delay_min: 1.2
+  delay_max: 2.4
+  retries: 2
+  screenshot_fallback: true
+  # 视频截图兜底：尝试跳转的时间点（秒）
+  screenshot_times: [0.5, 1.5, 3.0, 5.0]
+  max_frames_per_work: 10
+  frame_fps: 1.5
+  scene_diff_threshold: 0.38
+
+select:
+  target_min: 30
+  target_max: 50
+  hard_max: 80
+  # 2026-12-20 按用户要求放宽：小脸/远景也纳入（原 170）
+  min_face_px: 80
+  min_image_short_side: 480
+  # 2026-12-20 按用户要求放宽：视频帧/柔光自拍适当放行（原 28）
+  blur_min: 15
+  brightness_min: 35
+  brightness_max: 235
+  phash_hamming: 7
+  face_sim_dupe: 0.93
+  cluster_sim: 0.36
+  person_sim: 0.32
+  multi_face_ratio: 0.6
+  ref_count: 8
+
+caption:
+  # auto: 优先本地 VLM，不可用则模板兜底；vlm: 只走 VLM；template: 只用模板
+  backend: auto
+  base_url: http://127.0.0.1:18080/v1
+  model: qwen4-35b-a3b-abliterated
+  api_key: EMPTY
+  timeout_sec: 180
+  max_images: 80
+  detail: low
+
+train:
+  enabled: false
+  base: qwen21
+  repeats: 2
+  resolution: [768, 1024]
+  rank: 32
+  alpha: 32
+  lr: 0.0001
+  steps_small: 1600
+  steps_medium: 1800
+  steps_large: 2000
+  smoke_steps: 200
+  sample_seed: 42
+  # 本地训练建议空闲时段（每天，跨午夜可写成 23:00-08:00）；用于自动给出开训时间建议
+  idle_windows: ["23:00-08:00", "12:30-14:30"]
+  # 在预计耗时之外预留的缓冲分钟数
+  idle_buffer_min: 15

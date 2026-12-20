@@ -1,0 +1,30 @@
+# 本地运行与隐私
+config.yaml
+secrets/
+*.cookie
+*.har
+
+# 采集素材与产出
+outputs/
+downloads/
+*.mp4
+*.mov
+*.webm
+*.safetensors
+*.ckpt
+*.pt
+*.onnx
+assets/models/
+
+# 运行缓存
+__pycache__/
+*.pyc
+.pytest_cache/
+*.log
+*.tmp
+.venv/
+venv/
+
+# 系统
+.DS_Store
+Thumbs.db

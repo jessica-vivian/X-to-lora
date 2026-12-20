@@ -1,0 +1,9 @@
+playwright>=1.49
+opencv-python>=4.10
+numpy>=1.26
+pillow>=10
+pyyaml>=6
+requests>=2.31
+imagehash>=4.3
+pypinyin>=0.51
+beautifulsoup4>=4.12
