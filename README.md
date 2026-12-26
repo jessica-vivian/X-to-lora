@@ -1,10 +1,21 @@
 # X to Lora
 
-**Self-Media to LoRA** — 把一个自媒体账号链接变成人物 LoRA 训练集。
+面向获得明确授权的人物素材的本地 LoRA 数据集整理工具，提供质量筛选、标注和训练集导出。v1.0 支持抖音。
 
-v1.0 支持抖音；v2.0 计划扩展小红书 / 微博 / B 站；v3.0 扩展更多平台。整个工具只做一件事：输入自媒体链接 → 解析作者 → 确认用该账号的主人物做人物 LoRA → 按发布时间范围采集公开作品 → 抽帧、人脸聚类、质量筛选、去重、角度×景别分桶 → 产出联系表、报告、打标和人物独立文件夹。
+**Local LoRA dataset curation for authorized media**, with quality checks, captions and dataset export.
 
-> 不做视频拆解，也不在流程里加版权/授权确认弹窗；素材使用请自行确认合规。
+> 仅处理本人素材或已取得明确授权的素材。工具不会自动核验授权，运行前应确认照片使用与模型训练许可；不可用于未经同意的身份仿冒或人格侵害。 / Use only your own media or media explicitly authorized for this purpose, including model training.
+
+## 流程演示 / Workflow preview
+
+概念示意，使用虚构或授权素材，不代表实测结果。 / Illustrative workflow, not a measured result.
+
+```mermaid
+flowchart LR
+  A[已授权或虚构素材 / Authorized or synthetic media] --> B[质量检查 / Quality checks]
+  B --> C[标注 / Captions]
+  C --> D[本地训练集 / Local dataset]
+```
 
 ## 能做什么
 
@@ -157,14 +168,15 @@ x-to-lora/
 cd x-to-lora
 git init
 git add .
-git status        # 确认没有 config.yaml / secrets / outputs / assets/models / 视频/权重
+git status        # 检查暂存区
+git diff --cached --name-only  # 确认没有 config.yaml / secrets / outputs / characters / assets/models / 视频/权重
 git commit -m "feat: X to Lora v1.0 (Douyin)"
 git branch -M main
 git remote add origin git@github.com:<your-name>/x-to-lora.git
 git push -u origin main
 ```
 
-发布前不要把 `secrets/`、调试截图或 `outputs/` 加进暂存区；它们都在 `.gitignore` 规则内（`secrets/`、`outputs/`、`config.yaml`、`*.onnx`、`*.mp4`、`*.safetensors` 等）。
+发布前使用 `git diff --cached --name-only` 检查暂存清单，不要提交 `secrets/`、调试截图、`outputs/` 或 `characters/` 下的图片、标注和报告。默认项目根目录的 `characters/` 已纳入忽略规则；自定义导出目录应置于仓库之外或单独忽略。忽略规则不会自动移除已暂存或已跟踪的文件。
 
 ## 已知限制
 
