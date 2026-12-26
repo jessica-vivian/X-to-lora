@@ -6,6 +6,7 @@ secrets/
 
 # 采集素材与产出
 outputs/
+/characters/
 downloads/
 *.mp4
 *.mov
